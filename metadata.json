@@ -1,0 +1,6 @@
+{
+  "name": "Playora",
+  "description": "Offline-first personal gaming-time tracker and gaming-history dashboard for Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

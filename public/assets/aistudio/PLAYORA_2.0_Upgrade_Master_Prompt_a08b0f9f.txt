@@ -1,0 +1,428 @@
+PLAYORA 2.0 — MASTER UPGRADE IMPLEMENTATION PROMPT Futuristic Glass
+Gaming Companion Platform: Existing native Android application Stack:
+Kotlin + Jetpack Compose + Material 3 + Room/SQLite Storage: Completely
+offline, local-only Upgrade type: Major version 2.0 Core rule: Preserve
+all existing Playora user data and working features.
+
+ROLE AND MISSION Act as a senior Android architect, Kotlin/Jetpack
+Compose engineer, product designer, database migration specialist, and
+QA engineer.
+
+Upgrade the EXISTING PLAYORA Android project to version 2.0. This is an
+upgrade, not a new app. Inspect the existing project before editing:
+Gradle files, dependencies, navigation, theme, Room entities, DAOs,
+database version, migrations, repositories, ViewModels, tracking engine,
+aggregation logic, permissions, backup format, and tests.
+
+Do not recreate the app from scratch. Do not replace, reset, clear,
+overwrite, or discard the existing database or user data. Do not use
+destructive Room migrations. Preserve existing game records, package
+associations, automatic tracking settings, recorded sessions, manual
+sessions, lifetime baselines, adjustments, history, preferences,
+dashboard settings, and backup compatibility.
+
+Before coding, report the current architecture, database version,
+existing features, proposed migration, files to change, and environment
+limitations. Then implement in small buildable phases. Run available
+builds and tests after meaningful phases. Fix errors. Never claim a test
+passed unless it was run and passed. Never claim the app is bug-free.
+
+1.  PRODUCT VISION PLAYORA 2.0 — YOUR GAMES. YOUR TIME. YOUR HISTORY.
+
+Evolve Playora from a gaming-time tracker into a complete offline
+personal gaming companion: - Automatic and manual playtime tracking. -
+Personal game collection. - Completion and backlog management. -
+Advanced analytics and heatmaps. - Gaming journal. - Custom goals. -
+Game comparison laboratory. - Annual Gaming Wrapped. - Native Android
+home-screen widgets. - Customizable dashboard. - Offline backup,
+restore, and export.
+
+Priorities: accuracy, privacy, data preservation, performance,
+accessibility, and polished design. No account, backend, cloud sync,
+advertisements, analytics SDK, or network-dependent feature.
+
+2.  FUTURISTIC GLASS DESIGN SYSTEM Create a refined, futuristic LIGHT
+    interface. It must feel premium, bright, calm, and usable—not dark
+    cyberpunk or neon RGB.
+
+Suggested tokens: - Background #F7F6F3 - Secondary background #F0EFF7 -
+Glass surface #FFFFFF with carefully controlled alpha - Primary lavender
+#806CE0 - Soft lavender #EAE5FF - Sky blue #DCEBFF - Cyan #DDF5F4 -
+Peach #FFE9DD - Coral #D98568 - Main text #302E38 - Secondary text
+#777482 - Border #E5E2ED
+
+Use Kotlin, Jetpack Compose, Material 3, reusable components, consistent
+spacing and shapes, clear typography, subtle gradients, soft shadows,
+and restrained motion. Use translucency only when readable. Provide
+opaque fallbacks. Do not blur large areas continuously or apply
+expensive blur to every list item. Respect font scaling, screen readers,
+contrast, and reduced-motion preferences. Light mode is default.
+
+Create reusable components such as: PlayoraGlassCard, GlassMetricCard,
+GlassSectionHeader, GlassNavigationBar, GlassFilterChip,
+GlassBottomSheet, GlassDialog, GlassChartContainer, GlassGameCard,
+GlassEmptyState.
+
+3.  NAVIGATION Preserve the five primary destinations: Home, Games,
+    Stats, History, Settings.
+
+Add access to journal, goals, comparison laboratory, Wrapped, and widget
+configuration through contextual screens or a well-organized tools area.
+Do not overcrowd bottom navigation. Preserve back behaviour, scroll
+state where practical, and stable navigation. Widget taps must deep-link
+to the relevant screen.
+
+4.  PERSONAL GAME COLLECTION Extend the existing game library. Do not
+    replace existing game records.
+
+Game metadata: - Name, package name nullable, app icon, user-selected
+cover image. - Developer/publisher/release year optional. -
+Genre/category and platform. - Personal description, rating, notes,
+tags. - Favourite status and collection status. - Completion
+percentage. - Date added, started, completed, last played. - Existing
+lifetime tracked playtime.
+
+Collection statuses: Backlog, Currently Playing, On Hold, Completed,
+100% Completed, Dropped, Wishlist.
+
+Features: - Grid/list views. - Search, sort, filters. - Sort by title,
+recent activity, recent addition, lifetime hours, rating, completion. -
+Filter by status, genre, platform, favourites, installed state. - Custom
+categories and tags. - Pin favourites. - Edit, archive, restore. -
+Confirm removal; never silently erase time history. - Preserve history
+after game uninstall. - Support manually entered PC, console, cloud and
+emulator games. - Avoid duplicate records for the same package by
+default.
+
+Allow local cover selection via Android Photo Picker/document picker. Do
+not require internet or scrape remote metadata. Copy selected images
+safely into app-controlled storage.
+
+5.  COMPLETION TRACKER Each game supports:
+
+-   Completion percentage 0–100.
+-   Manual progress adjustment.
+-   Optional chapter/mission/level checklist.
+-   Optional achievement checklist.
+-   Main story, side content, collectibles, and 100% completion markers.
+-   Start/completion dates.
+-   Personal completion notes.
+-   Status history where practical.
+
+Never infer completion from playtime or app usage. Allow a simple
+percentage without checklist. Support games with no conventional ending.
+Do not overwrite progress when tracking sessions change.
+
+6.  GAMING JOURNAL Build a fully offline journal.
+
+Entry fields: - ID, optional linked game, date/time, title, body. -
+Optional neutral experience tag, personal rating, tags. - Optional local
+image attachment. - Pinned state, created/updated timestamps.
+
+Features: - Create/edit/delete/search. - Filter by game, tag, and
+date. - Timeline. - Game-specific journal section. - Pin entries. -
+Notes for milestones and completed games. - Autosave drafts. - Warn
+before discarding unsaved edits. - Export to JSON and readable text/CSV
+where appropriate. - Attachments stay local. - No cloud AI or remote
+text processing. - Journal content must not appear on public widgets or
+notifications. - Allow journal exclusion from exports.
+
+7.  ADVANCED ANALYTICS Create a dedicated analytics laboratory using
+    real data:
+
+-   Lifetime playtime distribution donut.
+-   Daily playtime bars.
+-   Weekly activity chart.
+-   Monthly trend line/bar.
+-   Yearly comparison.
+-   Game comparison.
+-   Genre/category distribution.
+-   Session duration distribution.
+-   Playtime by collection status.
+-   Completion progress overview.
+-   Activity heatmap.
+-   Top games rankings.
+-   Longest sessions.
+-   Average session duration.
+-   Average active-day playtime.
+-   Total tracked days.
+-   First/last activity.
+-   Custom date range comparisons.
+
+Filters: Today, Yesterday, 7 days, 30 days, 90 days, 6 months, this
+year, previous year, all time, custom range, game, genre, platform,
+collection status.
+
+Charts must have titles, units, accessible labels, legends,
+tooltips/details, empty/loading/error states. Handle zero values,
+one-game datasets, missing days, and large histories. Never rely on
+colour alone. Avoid misleading axes. Use lightweight Compose-compatible
+chart rendering and lazy data loading.
+
+Keep lifetime baselines separate from dated sessions. Do not allocate
+period-only adjustments to individual dates unless the user explicitly
+chooses a documented allocation. Label approximate data honestly. Reuse
+the existing central aggregation logic so all screens agree.
+
+8.  ACTIVITY HEATMAP AND CALENDAR Provide month/year navigation and a
+    year overview heatmap. Show activity intensity based on recorded
+    duration, accessible labels and legend, and a selected date’s
+    sessions, games, and daily total. Distinguish no recorded data from
+    confirmed zero activity. Support filters and time-zone changes.
+    Period-only adjustments must appear separately when exact dates are
+    unknown. Use an explainable intensity scale and avoid one unusually
+    long session flattening all other days.
+
+9.  GAME COMPARISON LAB Allow comparison of two or more games:
+
+-   Lifetime and selected-range playtime.
+-   Daily/weekly/monthly trends.
+-   Session count.
+-   Average and longest session.
+-   First/last played.
+-   Completion percentage.
+-   Personal rating.
+-   Collection status, genre, platform.
+
+Allow replacing/removing games, consistent date ranges, accessible
+distinct chart series, saved local presets, and reset. Handle games with
+no history and do not compare incompatible metrics without explanation.
+
+10. CUSTOM GOALS Optional goals:
+
+-   Complete a game.
+-   Reach completion percentage.
+-   Finish a checklist.
+-   Reduce backlog count.
+-   Complete a number of games.
+-   Write a journal entry.
+-   Custom personal milestone.
+-   Optional playtime target only when user deliberately chooses it.
+
+Goal fields: ID, title, description, type, optional game, target, start
+date, optional target date, status, timestamps.
+
+Users can pause, edit, archive, or delete goals. Calculate progress from
+source data where possible. No default playtime goals, guilt language,
+manipulative streaks, or pressure notifications. Store locally.
+
+11. PLAYORA WRAPPED Create an annual recap for a selected calendar year,
+    using only actual data from that year.
+
+Include: - Total tracked playtime. - Number of games played. - Most
+played game and top five. - Favourite genre by tracked time. - Most
+active month and weekday. - Total sessions and average session length. -
+Longest session. - New games added. - Games completed and completion
+milestones. - Monthly playtime timeline. - Year-over-year comparison if
+prior data exists. - Journal highlights only with explicit opt-in.
+
+Use swipeable recap cards, futuristic light glass styling, tasteful
+transitions, and local share-card rendering. No automatic sharing.
+Clearly label incomplete/partial years and tracking periods. Do not
+invent missing data or claim a partial year is complete. Let users
+exclude journal content. Export images or local PDF only if supported.
+Same year + unchanged data must produce reproducible statistics.
+
+12. CUSTOM DASHBOARD Make Home modular. Available cards:
+
+-   Lifetime, today, yesterday, week, month, year.
+-   Total games.
+-   Recently played.
+-   Most played games.
+-   Game distribution.
+-   Weekly/monthly charts.
+-   Heatmap preview.
+-   Longest/average session.
+-   Collection progress.
+-   Backlog count.
+-   Recently completed.
+-   Active goals.
+-   Recent journal preview only if explicitly enabled.
+
+Allow show/hide, reorder, compact/expanded modes, restore defaults, and
+local persistence. Prevent duplicate cards. Use sensible defaults and
+meaningful empty states. Provide accessible reorder controls;
+drag-and-drop only if reliable. Never show journal text unless user
+enables it.
+
+13. ANDROID HOME-SCREEN WIDGETS Implement REAL Android widgets using
+    Jetpack Glance or AppWidget APIs appropriate to the existing project
+    and Android versions.
+
+Widget types: - Lifetime playtime. - Today’s playtime. - Weekly
+playtime. - Favourite game. - Compact multi-stat. - Recently played game
+(no journal content).
+
+Requirements: - Read local repository/database. - No network. - Tap
+opens relevant Playora screen. - Respect platform widget update
+limits. - Update after relevant changes where practical. - Correct
+resize behaviour. - Light glass style with opaque fallback. - No
+expensive blur. - Empty state when no games. - Configuration for
+favourite game. - Handle app upgrades and widget recreation. - Do not
+call a preview a working widget. If not implementable in the current
+environment, document it as pending.
+
+14. GAME DETAIL INTEGRATION Organize each game detail screen into
+    Overview, Statistics, Progress, Sessions, Journal, and Notes
+    sections. Use a scrollable tab row or compact section navigation if
+    needed for small screens.
+
+Overview: cover, title, genre, platform, status, rating, lifetime time,
+completion, last played, favourite. Statistics: date filters and charts.
+Progress: percentage and checklist. Sessions: existing automatic/manual
+history. Journal: linked entries. Notes: metadata and personal notes.
+
+15. DATABASE AND MIGRATIONS Inspect existing entities and adapt naming.
+    Do not blindly create duplicate models.
+
+Potential additions: GameCollectionMetadata: gameId FK to existing game,
+developer, publisher, releaseYear, platform, rating, collectionStatus,
+completionPercent, startedAt, completedAt, description, notes,
+updatedAt.
+
+GameProgressItem: id, gameId, title, itemType, isCompleted, sortOrder,
+timestamps.
+
+JournalEntry: id, nullable gameId, title, body, entryTimestamp, optional
+rating/tag, tags or relation table, localAttachmentPath, isPinned,
+timestamps.
+
+GameGoal: id, title, description, goalType, nullable gameId,
+targetValue, startDate, optional targetDate, status, timestamps.
+
+DashboardLayout: stable card key, visibility, order index, size mode,
+validated settings, updatedAt.
+
+ComparisonPreset: id, name, game IDs, date range configuration,
+timestamps.
+
+WidgetConfiguration: widget ID, widget type, optional selected game ID,
+display options.
+
+Wrapped preferences: selected year, excluded sections, journal
+inclusion, display preferences.
+
+Preserve existing game/session/adjustment tables and IDs. Add foreign
+keys and indexes. Use explicit Room migrations. Validate defaults and
+nullability. Avoid stale derived values. Store attachments in
+app-private storage rather than large DB blobs. Clean orphaned files
+only after confirming no record references them. Use versioned
+configuration JSON only for small validated settings.
+
+16. TIME ACCOUNTING Keep existing canonical duration representation and
+    aggregation service. If existing storage uses integer seconds,
+    preserve it. Use epoch timestamps for sessions and local calendar
+    boundaries for summaries. Split cross-midnight duration for daily
+    charts while retaining the original session. Preserve elapsed
+    duration across time-zone changes. Avoid negative/duplicated
+    durations. Do not round during aggregation. Keep automatic sessions,
+    manual sessions, and historical adjustments distinct. Do not
+    double-count lifetime baselines. Do not distribute period-only
+    adjustments without consent. All screens, widgets, comparisons, and
+    Wrapped must match canonical totals.
+
+17. BACKUP, RESTORE, EXPORT Extend the current offline backup format
+    with a schema version. Include existing games, sessions, adjustments
+    plus collection metadata, progress, journal, goals, dashboard
+    layout, comparison presets, widget preferences, and safe attachment
+    manifest/references.
+
+Use Android Storage Access Framework. Support JSON backup and CSV
+export. Validate before import, preview counts, support merge/replace
+with explicit confirmation, detect duplicates/conflicts, validate
+attachment paths and sizes, restore files only into app-controlled
+directories, and keep old backup formats importable. Never overwrite
+silently. Test round trips.
+
+18. PERFORMANCE AND ACCESSIBILITY
+
+-   No heavy work on main thread.
+-   Use Flow/StateFlow appropriately.
+-   Pagination and lazy lists for large libraries/history/journals.
+-   Stable Compose keys.
+-   Avoid unnecessary recompositions.
+-   Cache analytics only with correct invalidation.
+-   Do not recalculate full lifetime history for every UI state update.
+-   Lightweight blur and image effects.
+-   Avoid unnecessary services and polling.
+-   Handle process death, permission revocation, missing packages,
+    uninstalls, empty/large datasets, malformed imports, failed
+    attachments, unsaved drafts, and migration errors.
+-   Support screen readers, font scaling, adequate contrast, touch
+    targets, reduced motion, and non-colour chart cues.
+-   Every visible control must perform its advertised action.
+
+19. TESTING AND ACCEPTANCE Run existing tests before modifications if
+    possible and record baseline.
+
+Migration tests: - Upgrade from current database. - Existing
+game/session/adjustment counts unchanged. - Existing lifetime totals
+unchanged. - Preferences preserved. - Old backup import works. - No
+destructive migration.
+
+Collection tests: - Add/edit/archive/restore. - Status and completion
+changes. - Checklist completion. - Preserve history after uninstall.
+
+Journal tests: - Create/edit/delete, link/unlink game, draft,
+search/filter, attachment, export/restore, local-only.
+
+Goal tests: - Create/edit/pause/archive/delete and progress calculation.
+
+Analytics: - Empty/single/multiple games, large history, boundaries,
+heatmap, missing comparison data, partial Wrapped years, no double
+counting.
+
+Dashboard: - Hide/show/reorder/defaults and persistence.
+
+Widgets: - Appears in Android widget picker. - Correct data. - Updates
+within platform limits. - Correct deep link. - Configuration
+persistence.
+
+Backup: - Full export/import, merge, replace confirmation, old-format
+migration, attachment validation.
+
+UI: - Navigation, game metadata, completion, journal, goals, comparison,
+Wrapped, dashboard customization, widget setup, light glass theme.
+
+Manual device tests: - Existing automatic tracking. - Usage permission
+granted/denied/revoked. - Restart/process death. - Game uninstall. -
+Emulator-host limitation. - Large library/journal. - Small screen and
+large fonts. - Date/time-zone changes.
+
+Provide honest QA report: build result, tests actually run,
+passed/failed/not run, migration verification, device tests, known
+limitations, remaining work, install steps. Never say bug-free.
+
+20. IMPLEMENTATION PHASES Phase A: Audit existing app, schema/version,
+    baseline build/tests, migration and backup plan. Phase B: Glass
+    design system and navigation polish without changing data behaviour.
+    Phase C: Game collection, statuses, progress, checklist, detail
+    integration. Phase D: Journal and goals. Phase E: Analytics,
+    heatmap, comparison laboratory. Phase F: Custom dashboard and
+    Wrapped. Phase G: Real Android widgets. Phase H: Backup
+    compatibility, migrations, regression testing, performance,
+    accessibility.
+
+Keep the project compiling after each phase. Make focused changes. Run
+build/tests. Fix issues before proceeding.
+
+21. FINAL BUILD AGENT INSTRUCTIONS Start by auditing the EXISTING
+    Playora project. Do not create a fresh project unless explicitly
+    requested.
+
+First report: 1. Existing architecture. 2. Current database version and
+entities. 3. Features/data that will be preserved. 4. Proposed migration
+plan. 5. Files to modify. 6. Environment limitations.
+
+Then implement Playora 2.0 phase by phase. Use real data models,
+persistent storage, and working actions. Do not hardcode fake user
+statistics. Do not remove existing functionality. Do not add cloud
+services, internet dependencies, ads, analytics SDKs, or accounts. Do
+not claim widgets work unless they can be added from Android’s widget
+picker. Do not claim Wrapped is complete when data is partial.
+
+Deliver a real, installable, offline-first native Android upgrade with
+preserved data, futuristic light glass design, reliable features, and an
+honest test report.
+
+PLAYORA 2.0 — YOUR GAMES. YOUR TIME. YOUR HISTORY.

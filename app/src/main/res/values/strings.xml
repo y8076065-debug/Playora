@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Playora</string>
+    <string name="app_tagline">YOUR GAMES. YOUR TIME. YOUR HISTORY.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_games">Games</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="widget_lifetime_label">Playora Lifetime Time</string>
+    <string name="widget_today_label">Playora Today &amp; Lifetime</string>
+    <string name="widget_week_label">Playora Weekly &amp; Top</string>
+    <string name="widget_fav_label">Playora Game Spotlight</string>
+    <string name="widget_multi_label">Playora Compact Multi-Stat</string>
+    <string name="widget_recent_label">Playora Recently Played</string>
+    <string name="widget_lifetime_desc">Shows total lifetime gaming hours across your Playora library.</string>
+    <string name="widget_today_desc">Shows today\'s and lifetime gaming totals from Playora.</string>
+    <string name="widget_week_desc">Shows this week\'s gaming total and your top game.</string>
+    <string name="widget_fav_desc">Configurable widget showing a selected or favourite game\'s time and status.</string>
+    <string name="widget_multi_desc">Shows today, this week, this month, lifetime, and top game totals.</string>
+    <string name="widget_recent_desc">Shows your most recently played game and its last activity date.</string>
+</resources>

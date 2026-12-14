@@ -1,0 +1,585 @@
+PLAYORA — MASTER BUILD PROMPT Native Android Gaming Time Tracker
+Platform: Google AI Studio Build (Android) Technology: Kotlin + Jetpack
+Compose Storage: Completely offline, local-only Tracking: Automatic +
+manual Design: Premium bright/light theme Target: Android phones,
+including mid-range devices
+
+============================================================ ROLE AND
+DELIVERY EXPECTATIONS
+============================================================
+
+Act as a senior Android engineer, product designer, QA engineer, and
+accessibility reviewer. Build PLAYORA as a real, native Android
+application—not a website, PWA, WebView, mockup, or clickable prototype.
+
+In Google AI Studio, select the ANDROID platform before building. Use
+Kotlin and Jetpack Compose. Produce a working Android project that can
+be previewed, installed on a physical Android phone, and exported for
+further development in Android Studio.
+
+Do not merely describe the app or provide a plan. Create the project
+files and implement the first complete, usable version. Work in small,
+verifiable steps. After implementation, run the available build and
+tests, inspect errors, fix them, and report honestly what was and was
+not verified.
+
+Never claim that the app is bug-free or that a test passed unless it was
+actually run and passed. If a feature cannot be implemented reliably
+within the current environment, explain the limitation and provide a
+functional fallback rather than creating a fake button or pretending it
+works.
+
+Do not silently replace native Android functionality with web
+functionality. Do not add a backend, account system, cloud database,
+analytics SDK, advertisements, subscriptions, or network-dependent
+features.
+
+============================================================ 1. PRODUCT
+IDENTITY ============================================================
+
+App name: PLAYORA Tagline: YOUR GAMES. YOUR TIME. YOUR HISTORY.
+
+Purpose: PLAYORA is a personal gaming-time tracker and gaming-history
+dashboard. It records time spent in games, keeps individual game
+histories, calculates daily/weekly/monthly/yearly/lifetime totals, and
+presents attractive charts and insights.
+
+Core product principles: - Accurate time accounting comes before visual
+effects. - Offline-first and private by design. - Every tracked game has
+its own profile and lifetime history. - Automatic tracking and manual
+correction/import must coexist safely. - Never lose user-entered or
+recorded history during app updates. - Clear permission explanations and
+transparent tracking status. - Fast, smooth, responsive performance on
+mid-range Android devices. - No dark-first design and no clutter.
+
+============================================================ 2. VISUAL
+DESIGN SYSTEM
+============================================================
+
+Create a polished, distinctive, premium light interface.
+
+Visual direction: - Warm ivory or very light neutral app background. -
+White and slightly tinted surfaces. - Soft lavender and violet as
+primary brand accents. - Sky blue, powder blue, peach, coral, and
+restrained cyan as supporting accents. - Dark grey/brown text for
+readable contrast, but no black or near-black backgrounds. - Avoid muddy
+colours, neon overload, excessive gradients, harsh borders, and generic
+gaming RGB styling. - Soft shadows, subtle surface elevation, tasteful
+translucency only where it does not reduce readability. - Rounded cards
+and controls with consistent corner radii. - Clean typography with a
+clear hierarchy. - Spacious layouts, balanced density, consistent
+spacing, polished icons. - Subtle animations only; respect Android
+animation settings and reduce-motion preferences.
+
+Suggested palette (use as starting tokens and refine consistently): -
+Background: #F7F5F0 - Surface: #FFFFFF - Surface variant: #F1EFF8 -
+Primary lavender: #7967D8 - Soft lavender: #EAE5FF - Sky blue: #DDEBFF -
+Blue accent: #5488C7 - Peach: #FFE9DC - Coral accent: #D98568 - Soft
+cyan: #DDF5F4 - Main text: #302E38 - Secondary text: #777482 - Divider:
+#EAE7E2 - Success: muted accessible green - Warning/error: readable
+muted amber/red
+
+Design requirements: - Use Material 3 with a custom Playora colour
+scheme and typography. - Keep text contrast accessible. - Use adaptive
+layouts for narrow and larger screens. - Handle system font scaling
+without clipped text. - Provide loading, empty, error,
+permission-required, and first-run states. - Do not use emoji as
+substitutes for all app icons. Use consistent vector icons. - Use
+skeleton/loading states only where meaningful; avoid fake loading
+delays. - Ensure charts have labels, legends, accessible descriptions,
+and non-colour cues.
+
+Brand: - Display the PLAYORA wordmark in a clean, modern style. - Create
+a simple original app icon concept using a play symbol or
+gamepad-inspired geometric mark in lavender/blue on a light
+background. - Do not use copyrighted game logos as the Playora brand
+mark.
+
+============================================================ 3. APP
+NAVIGATION ============================================================
+
+Use a clear bottom navigation bar with five primary destinations: 1.
+Home 2. Games 3. Stats 4. History 5. Settings
+
+Keep navigation state stable and preserve screen scroll positions where
+practical. Use proper back navigation. Avoid unnecessary nested
+navigation.
+
+============================================================ 4. HOME
+DASHBOARD ============================================================
+
+Build a customizable, attractive dashboard that is useful immediately.
+
+Top section: - Playora branding. - Short greeting or “Your gaming
+universe”. - Tracking status indicator: Tracking, Permission needed,
+Paused, or Manual mode. - Quick action to add a game or enter playtime.
+
+Primary summary card: - Total lifetime gaming time across all tracked
+games. - Format large durations clearly, e.g. “128d 14h 32m”. - Show a
+smaller explanatory label. - Do not display invented sample values in a
+real user’s dashboard.
+
+Summary cards: - Today - Yesterday - This week - This month - This
+year - Total tracked games - Total sessions - Average daily playtime
+
+Charts and visualizations: - Gaming distribution pie/donut chart by
+game. - Weekly playtime bar chart. - Monthly trend chart. - Yearly
+comparison chart. - Recent activity timeline. - Most-played games
+ranking. - Longest session card. - Average session duration. - Activity
+heatmap/calendar preview. - Recent games list with icon, name, and time.
+
+Dashboard customization: - Allow users to hide/show supported cards. -
+Allow changing card order if practical. - Provide a sensible default
+layout. - Save dashboard preferences locally. - Avoid rendering every
+chart at full complexity on initial load; use efficient chart data and
+lazy rendering.
+
+Every dashboard total must be derived from the same reliable data source
+described in the data model. Do not hardcode example values.
+
+============================================================ 5. GAME
+LIBRARY ============================================================
+
+Create a complete Games screen.
+
+Game discovery and adding: - Offer a scan for installed apps that have
+launchable activities. - Explain that Android may restrict visibility of
+installed packages. Use the least-privilege, policy-compliant package
+visibility approach. Do not request broad package visibility without a
+valid need. - Allow the user to select which installed apps should be
+treated as games. - Allow manual addition of any game, including games
+that are not currently installed. - Allow custom game name, category,
+platform, icon/cover image, and optional notes. - Support Android games,
+cloud gaming app entries, emulator apps, and manually entered PC/console
+games as library records. - Clearly distinguish a game library entry
+from an automatically detectable Android package. - Do not assume every
+installed app is a game.
+
+Game library features: - Search games. - Sort by lifetime time, recent
+activity, name, or most active. - Filter by category, installed/not
+installed, favourites, and tracking mode. - Favourite/pin games. - Edit
+game details. - Archive/unarchive a game. - Remove a game with a clear
+confirmation. - Removing/uninstalling a game must not silently erase its
+recorded history. - Provide a way to restore archived games. - Avoid
+duplicate game records for the same package unless the user explicitly
+chooses separate records.
+
+Game categories may include Action, Adventure, Racing, RPG, Strategy,
+Simulation, Casual, Puzzle, Sports, Shooter, Other, and Custom.
+
+============================================================ 6.
+INDIVIDUAL GAME PROFILE
+============================================================
+
+Every game must have a detailed profile.
+
+Show: - Game icon or user-selected cover. - Game title and category. -
+Installed/uninstalled or manual-only status. - Tracking method and
+tracking reliability note. - Lifetime total. - Today total. - Yesterday
+total. - This week. - This month. - This year. - Total recorded
+sessions. - Average session length. - Longest session. - First recorded
+activity date. - Last played date. - Daily, weekly, monthly, and yearly
+charts. - Session history for this game. - Edit details, favourite,
+archive, and remove actions.
+
+Provide date-range filters: - Today - Yesterday - Last 7 days - Last 30
+days - Last 90 days - Last 6 months - This year - Previous year - All
+time - Custom date range
+
+Show zero states clearly when a game has no recorded sessions.
+
+============================================================ 7.
+AUTOMATIC TRACKING ENGINE
+============================================================
+
+This is a core feature. Implement it honestly using Android-supported
+APIs.
+
+Use UsageStatsManager / UsageEvents where permitted by Android. Explain
+and request the Android Usage Access permission through a clear in-app
+onboarding flow. The user must grant the permission manually in Android
+Settings.
+
+Requirements: - Detect foreground/background transitions for
+user-selected tracked game packages. - Start a session when a tracked
+game becomes foreground. - End or pause a session when the user leaves
+the game or another app becomes foreground. - Handle app switching, home
+screen, lock screen, screen off, and return to the game. - Avoid
+counting time while the screen is off or the game is not foreground. -
+Handle multiple activities belonging to one game package without
+splitting the session unnecessarily. - Handle device restart and app
+process death by reconstructing state from available usage events and
+persisted session state. - Use monotonic elapsed time for measuring
+durations within a session; use wall-clock timestamps for dates and
+display. - Persist session boundaries safely. - Prevent duplicate,
+overlapping, negative, or impossible sessions. - If Android event
+history is unavailable or ambiguous, mark the boundary as
+estimated/uncertain and let the user correct it. - Never fabricate exact
+seconds when Android only provides approximate event timing. - Avoid a
+permanently running foreground service unless a documented Android
+requirement makes it necessary. Prefer usage-event queries and
+appropriately scheduled reconciliation. - Respect Android background
+execution limits and battery optimization. - Show the last successful
+tracking check and current permission state. - Provide a visible
+pause/resume tracking control. - Provide a test/troubleshooting screen
+explaining why tracking may not work.
+
+Tracking reliability: - Do not promise perfect second-by-second
+detection. Android versions, OEM battery management, usage-event
+availability, and background limits can affect timing. - Reconcile
+recorded sessions with available UsageEvents after app launch and at
+appropriate intervals. - Avoid frequent polling that drains battery. -
+Do not use Accessibility Service, notification scraping, VPN, root, or
+invasive monitoring to track apps. - Do not collect unrelated app
+activity. Process only packages the user selected for tracking and only
+store gaming session data needed by Playora.
+
+Important emulator limitation: - For games running inside an emulator
+app, Android may only expose the emulator host package, not the
+individual game running inside it. Allow the user to track the emulator
+as one entry or manually track individual games. Do not claim that
+individual games inside every emulator can be detected automatically.
+
+============================================================ 8. MANUAL
+TRACKING AND TIME IMPORT
+============================================================
+
+Manual tracking is essential and must work even if Usage Access is
+denied.
+
+Provide: A. Add a manual session: - Select game. - Select date. - Enter
+start time and end time, OR enter duration. - Duration supports days,
+hours, and minutes. - Optional note. - Save and validate.
+
+B. Add a historical total: - Select game. - Select scope: lifetime, a
+specific date, week, month, or year. - Enter days, hours, and minutes. -
+For a lifetime import, store it as a clearly labelled historical
+baseline/adjustment with a date and note. Do not pretend it is a real
+session with exact start/end times. - For a daily or dated import, store
+a dated manual adjustment. - For weekly/monthly/yearly imports, preserve
+the selected period and do not duplicate the same imported time into
+every day. - Explain how period-only totals interact with calendar
+charts. Use a separate “period adjustment” display when exact daily
+allocation is unknown.
+
+C. Edit and delete: - Edit manual entries. - Delete with confirmation. -
+Undo recent deletion if feasible. - Keep an audit-friendly record of the
+entry source and edit time.
+
+D. Input validation: - Days, hours, minutes must be non-negative whole
+numbers. - Normalize overflow (e.g. 90 minutes becomes 1 hour 30
+minutes). - Reject empty or invalid values. - Prevent accidental
+duplicate imports. - Warn about overlapping manual sessions. - Clearly
+explain whether an entry changes lifetime totals, period totals, or
+both.
+
+Critical no-double-counting rule: - Recorded sessions and manual
+adjustments must be separate source records. - A manual historical
+baseline must not be duplicated into daily session rows. - Aggregations
+must count each source exactly once. - Editing a manual adjustment must
+update all relevant totals. - Do not add a manual lifetime baseline to a
+session total if that baseline already includes those sessions. Provide
+clear import guidance to avoid this mistake.
+
+============================================================ 9. TIME
+ACCOUNTING AND DATE RULES
+============================================================
+
+Use a single consistent internal representation: - Store durations as
+integer milliseconds or seconds (choose one and document it; integer
+seconds are recommended). - Store session start/end as epoch
+timestamps. - Store the device time-zone identifier or enough metadata
+to correctly interpret the local calendar date. - Display durations as
+days, hours, and minutes, e.g. “2d 5h 08m”, with shorter formats where
+appropriate. - Do not store formatted duration strings as the source of
+truth.
+
+Aggregation rules: - Today means the device’s current local calendar
+day. - Yesterday means the previous local calendar day. - Week start
+must be configurable or consistently use the user’s locale; show which
+convention is used. - Month and year use local calendar boundaries. -
+Custom ranges must include/exclude boundaries consistently. - Handle
+daylight-saving changes and time-zone changes without negative durations
+or duplicated totals. - If a session crosses midnight, split its
+duration across the relevant calendar days for daily charts while
+retaining one original session record. - If a session crosses a
+time-zone change, preserve the actual elapsed duration and use a
+documented rule for local-day allocation. - Do not calculate elapsed
+session duration by subtracting formatted clock strings. - Use safe
+arithmetic and handle large lifetime totals. - Round only for display,
+not during aggregation.
+
+============================================================ 10.
+ANALYTICS AND CHARTS
+============================================================
+
+Create a dedicated Stats screen with polished, readable charts.
+
+Required: - Pie/donut chart: share of total playtime by game. - Bar
+chart: daily playtime for the selected week. - Line or bar chart:
+monthly trend. - Yearly comparison. - Game-vs-game comparison. - Top 5 /
+top 10 / all games ranking. - Activity heatmap. - Session-duration
+distribution. - Longest and shortest sessions. - Average daily
+playtime. - Average active-day playtime. - Total playtime by category. -
+Custom date-range analytics.
+
+Chart rules: - Charts must use actual database-derived data. - Show
+clear titles, units, labels, legends, and empty states. - Use accessible
+colours and labels; never rely on colour alone. - Handle zero values and
+one-game datasets. - Do not crash on large histories or empty
+datasets. - Do not distort comparisons by mixing lifetime baselines with
+dated session data without clear labelling. - Provide filters and date
+range selection. - Use lightweight Compose-compatible chart rendering
+and avoid unnecessary animation. - Make charts scroll or resize
+gracefully on small phones.
+
+============================================================ 11. HISTORY
+AND GAMING CALENDAR
+============================================================
+
+History screen: - Chronological session list grouped by date. - Game
+icon and name. - Start and end times where known. - Duration. - Source:
+automatic, manual session, or imported adjustment. - Tracking
+confidence/estimated marker when applicable. - Search and filter by
+game, source, and date range. - Edit/delete manual entries. - Do not
+allow a user to edit automatic records without clearly
+converting/correcting them.
+
+Calendar: - Monthly calendar view with activity intensity. - Select a
+day to see all recorded games and sessions. - Show daily total and game
+breakdown. - Navigate between months and years. - Differentiate days
+with no data from days with zero recorded activity. - Historical
+period-only adjustments must be shown separately when exact dates are
+unknown.
+
+============================================================ 12.
+ACHIEVEMENTS AND PERSONAL INSIGHTS
+============================================================
+
+Optional, lightweight personal milestones: - First recorded session. -
+First 10 hours. - 50 hours in one game. - 100 hours in one game. - 500
+lifetime hours. - 1,000 lifetime hours. - Most-played game milestone. -
+New personal record.
+
+Insights: - Most played game in the selected range. - Most active
+weekday. - Average session duration. - Longest session. - Change from
+previous week/month. - Total games tracked. - Category distribution.
+
+Keep achievements positive and informational. Do not shame users, use
+manipulative streak pressure, or encourage excessive gaming. Allow
+achievements and insights to be disabled.
+
+============================================================ 13. ANDROID
+HOME-SCREEN WIDGETS
+============================================================
+
+If supported in the generated native project, implement useful Android
+home-screen widgets using the supported Android widget approach (Glance
+or AppWidget as appropriate).
+
+Widget options: - Lifetime total. - Today’s total. - This week’s
+total. - Favourite game total. - Compact multi-stat widget.
+
+Requirements: - Refresh from local database. - Tap opens the relevant
+Playora screen. - Respect Android widget update limits. - No network
+dependency. - If full widget implementation is not possible in the
+initial pass, create the architecture and clearly list it as pending; do
+not create a fake widget preview that cannot be added to the Android
+home screen.
+
+============================================================ 14.
+SETTINGS AND PRIVACY
+============================================================
+
+Settings: - Tracking permission status and help. - Select tracked
+games. - Pause/resume automatic tracking. - Manual entry preferences. -
+Week-start preference. - Theme: light, system, and optional soft-light
+variants. Light must be the default. - Accent colour selection. -
+Dashboard widget visibility/order. - Haptic feedback toggle. -
+Animation/reduced-motion preference. - Export data. - Import/restore
+data. - Backup reminder preference (local only). - About, app version,
+privacy explanation. - Reset all data with strong confirmation and
+optional export first.
+
+Privacy: - All data stays on the device. - No account or sign-in. - No
+cloud sync. - No Firebase. - No analytics or advertising SDK. - No
+network calls. - Do not request INTERNET permission unless a later,
+explicitly approved feature truly requires it. The initial app must not
+require it. - Do not transmit package names, app usage, or gaming
+history. - Explain exactly what Usage Access allows and that Playora
+processes only selected game packages.
+
+============================================================ 15. LOCAL
+DATABASE AND ARCHITECTURE
+============================================================
+
+Use a maintainable native architecture: - Kotlin. - Jetpack Compose. -
+Material 3. - Room / SQLite for persistent local data. - ViewModel and
+StateFlow for screen state. - Repository layer for data access. -
+Coroutines for asynchronous work. - DataStore for simple preferences. -
+WorkManager only for appropriate deferrable reconciliation/maintenance,
+not as a fake real-time tracker.
+
+Suggested entities (adapt as needed): Game: - id - name - packageName
+nullable - category - icon reference or icon strategy - custom cover
+reference nullable - isInstalled - isFavourite - isArchived -
+trackingEnabled - createdAt - updatedAt
+
+PlaySession: - id - gameId - startEpochMillis - endEpochMillis nullable
+while active - durationSeconds - source (AUTOMATIC or MANUAL) -
+confidence/status - note nullable - createdAt - updatedAt
+
+TimeAdjustment: - id - gameId - scope (LIFETIME_BASELINE, DATED,
+WEEK_PERIOD, MONTH_PERIOD, YEAR_PERIOD) - periodStart nullable -
+periodEnd nullable - durationSeconds - note - createdAt - updatedAt
+
+Preferences: - theme - accent - weekStart - trackingEnabled - dashboard
+layout - chart preferences - reduced motion
+
+Data integrity: - Use database transactions for related writes. - Add
+appropriate indexes for gameId, timestamps, and date queries. - Use
+foreign keys and deliberate deletion/archive behaviour. - Use Room
+migrations; never casually destroy the database on schema changes. -
+Provide a safe fallback for migration errors and explain recovery
+options. - Do not use destructive migration in production. - Make
+repositories the single source for calculations. - Use one documented
+aggregation service so Home, Stats, Games, and History never disagree. -
+Prevent duplicate active sessions for the same game. - Enforce a clear
+overlap policy. - Test aggregation after create/edit/delete/import
+operations.
+
+============================================================ 16. BACKUP,
+RESTORE, AND EXPORT
+============================================================
+
+Implement offline export: - CSV export for games, sessions, and
+adjustments. - JSON backup containing all records and schema version. -
+Use Android Storage Access Framework so the user chooses where to save
+or import files. - Validate imported files before modifying the
+database. - Show a preview of import counts and possible duplicates. -
+Offer merge or replace with explicit confirmation. - Never overwrite
+user data silently. - Keep a schema version in backup files. - Handle
+malformed, incomplete, or unsupported files safely. - Make export and
+restore work without internet.
+
+============================================================ 17.
+PERFORMANCE AND STABILITY
+============================================================
+
+Target smooth operation on mid-range Android phones.
+
+Requirements: - Avoid heavy work on the main thread. - Use
+pagination/lazy lists for long histories. - Query only the data needed
+for the visible screen. - Cache derived analytics where appropriate, but
+invalidate correctly after data changes. - Avoid unnecessary
+recompositions. - Use stable keys in lazy lists. - Avoid excessive chart
+animations. - Avoid memory-heavy loading of large cover images. - Use
+app icons or lightweight local thumbnails where possible. - Do not keep
+the CPU awake unnecessarily. - Avoid aggressive background polling. -
+Handle low-memory process recreation. - Handle app upgrades and database
+migrations. - Handle permission revocation while app is running. -
+Handle no games, no history, very large history, and malformed data. -
+All buttons must have real actions; no dead controls. - All user-facing
+error messages should explain what happened and what the user can do
+next.
+
+============================================================ 18. TESTING
+AND ACCEPTANCE CRITERIA
+============================================================
+
+Create and run tests wherever the environment supports them.
+
+Unit tests: - Duration formatting. - Duration normalization. -
+Daily/weekly/monthly/yearly aggregation. - Lifetime aggregation. -
+Sessions crossing midnight. - Sessions crossing time-zone changes. -
+Manual lifetime baseline accounting. - Dated adjustment accounting. - No
+double-counting. - Overlap detection. - Edit/delete recalculation. -
+Empty chart data. - Large duration values.
+
+Repository/database tests: - Add/edit/archive/delete game. -
+Add/edit/delete manual session. - Add/edit/delete adjustment. - Persist
+active session safely. - Restore database after process recreation. -
+Backup/export/import round trip. - Migration behaviour.
+
+UI tests where feasible: - First launch. - Permission onboarding. - Add
+a game. - Enter manual time. - Open game profile. - Filter statistics. -
+View history. - Export backup. - Empty states and validation errors.
+
+Manual device test checklist: - Usage Access granted. - Usage Access
+denied. - Usage Access revoked later. - Game opened and closed. -
+Switching between two tracked games. - Home screen and screen lock. -
+Device restart. - Playora process killed and reopened. - Game
+uninstalled. - Emulator host app tracked. - Manual session overlaps an
+automatic session. - Date changes at midnight. - Device time-zone
+changed. - Empty library. - Large history.
+
+Do not say “bug-free.” Instead, provide a verification report: - Build
+result. - Tests actually executed and their results. - Known
+limitations. - Features implemented. - Features not yet implemented. -
+Steps needed to install and test on a real device.
+
+============================================================ 19. FIRST
+VERSION DELIVERY ORDER
+============================================================
+
+Build in this order, keeping the project compiling after each stage:
+
+Stage 1 — Foundation: - Native Android Kotlin + Jetpack Compose
+project. - Playora theme, typography, icons, navigation. - Home, Games,
+Stats, History, Settings screens. - Responsive layouts and polished
+empty states.
+
+Stage 2 — Local data: - Room entities, DAO, database, repository,
+ViewModels. - Game library CRUD. - Manual sessions and historical
+adjustments. - Reliable duration formatting and aggregation.
+
+Stage 3 — Tracking: - Usage Access onboarding. - Selected-package
+tracking. - Session reconciliation and persistence. -
+Permission/tracking status UI. - Reliability notes and manual
+correction.
+
+Stage 4 — Analytics: - Real pie/donut, bar, line, ranking, and calendar
+visualizations. - Date filters and game comparisons. - Insights derived
+from actual data.
+
+Stage 5 — Data portability: - JSON backup/restore. - CSV export. -
+Import validation and duplicate handling.
+
+Stage 6 — Polish: - Dashboard customization. - Achievements. - Android
+home-screen widgets if supported. - Performance tuning, accessibility,
+and QA.
+
+For the FIRST BUILD, prioritize a genuinely working foundation:
+navigation, light theme, Room database, game library, manual time entry,
+lifetime totals, daily/weekly/monthly/yearly aggregation, and useful
+charts. Then implement automatic tracking carefully. Do not sacrifice
+correctness to make every feature appear finished in a single
+generation.
+
+============================================================ 20. FINAL
+INSTRUCTIONS TO THE BUILD AGENT
+============================================================
+
+Start creating PLAYORA now.
+
+Before coding: 1. Confirm the project is set to Android, not Web. 2.
+Confirm Kotlin + Jetpack Compose. 3. Confirm local-only storage and no
+cloud services. 4. Present a concise implementation checklist.
+
+Then create the actual project and implement the first working version.
+Use real data models and persistent storage. Do not fill the interface
+with hardcoded sample statistics. If sample data is needed for a
+preview, isolate it as clearly labelled demo data and provide a way to
+remove it.
+
+After coding: 1. Run the available build. 2. Run available tests. 3. Fix
+all errors found. 4. Inspect the main screens for layout problems. 5.
+Verify that manual entries survive app restarts. 6. Verify that totals
+are consistent across Home, Games, Stats, and History. 7. Explain the
+Usage Access setup and known Android tracking limitations. 8. Provide
+the project export/install steps.
+
+The finished first version should feel like a real premium app: calm,
+bright, beautiful, fast, accurate, private, and dependable.
+
+PLAYORA — YOUR GAMES. YOUR TIME. YOUR HISTORY.
